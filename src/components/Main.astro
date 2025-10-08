@@ -1,0 +1,100 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+interface Props {
+  arrayImages?: { src: string; text: string }[];
+}
+
+const words = [
+  '木漏れ日', // komorebi - luz del sol filtrándose entre hojas
+  '花火', // hanabi - fuegos artificiales
+  '月光', // gekkō - luz de la luna
+  '恋', // koi - amor apasionado
+  '夢', // yume - sueño
+  '希望', // kibō - esperanza
+  '桜', // sakura - flor de cerezo
+  '星空', // hoshizora - cielo estrellado
+  '雪解け', // yukidoke - deshielo
+  '永遠', // eien - eternidad
+  '侘寂', // wabi-sabi - belleza en la imperfección
+  '木霊', // kodama - espíritu del bosque
+  '心', // kokoro - corazón, alma
+  '静寂', // seijaku - serenidad
+  '一期一会', // ichigo ichie - cada encuentro es único
+  '風花', // kazahana - copos de nieve con sol
+  '光', // hikari - luz
+  '流星', // ryūsei - estrella fugaz
+  '花鳥風月', // kachōfūgetsu - belleza de la naturaleza
+  '空' // sora - cielo
+];
+
+const {
+  arrayImages = Array.from({ length: 3 }, (_, i) => ({
+    src: baseUrl(`/assets/w${i + 1}.avif`),
+    text: words[~~(Math.random() * words.length)]
+  }))
+} = Astro.props;
+---
+
+<section class='am-container'>
+  {
+    arrayImages.map(({ src, text }) => (
+      <article class='card'>
+        <img src={src} class='am-img' alt='img' />
+        <aside class='text'>{text}</aside>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .am-container {
+    display: flex;
+    gap: 2.6vmax;
+    --card-width: 5.21vmax;
+    --card-height: 13.02vmax;
+
+    .card {
+      width: var(--card-width);
+      height: var(--card-height);
+      border-radius: 0.91vmax;
+      position: relative;
+      background-color: #111;
+      overflow: hidden;
+      transition: width 0.3s ease;
+
+      &:hover {
+        width: calc(var(--card-height) + var(--card-height) / 4);
+
+        .text {
+          transform: rotate(360deg);
+          top: 80%;
+          padding-left: 1vmax;
+        }
+      }
+
+      .text {
+        width: var(--card-height);
+        height: calc(var(--card-width) * 2);
+        z-index: 5;
+        position: absolute;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 0.04vmax;
+        top: 0%;
+        transform: rotate(270deg);
+        transition: 0.3s ease;
+        font-size: 1.1vmax;
+      }
+
+      .am-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+</style>
